@@ -66,6 +66,9 @@ Keep facts and guesses apart. A good ticket does not need a proven cause.
 When the cause is only suspected, write the fix as a proposal, or leave this
 section as "After investigation".
 
+- **Proposed solution:** the recommended option and why. When there were
+  other options, list them in one line each with cost and risk, so the person
+  who picks it up can choose.
 - Numbered steps describing the change.
 - A code snippet of the fix shape, if it helps. Real-looking code, not
   pseudocode.

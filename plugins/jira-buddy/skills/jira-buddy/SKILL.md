@@ -86,22 +86,35 @@ setup.)
    search helper (such as the `Explore` agent) with a focused prompt, and cap
    its answer at 300-400 words. Never change code in this step. Skip this step
    when there is no code (marketing, HR, support, and so on).
-4. **Ask what is still unclear.** One topic at a time. Offer choices when the
+4. **Look for a solution idea.** Before asking questions, find how the
+   problem could be solved, so the draft brings a direction, not only a
+   problem. Look in this order and stop when you have a good fit:
+   - the same code project: a similar problem already solved elsewhere, a
+     helper or pattern that can be reused;
+   - the related items from step 2: a past fix, a decision, a Confluence page
+     or a known workaround;
+   - common practice for this kind of problem (the framework's own way,
+     a well-known approach).
+   Give 1-3 options, each with one line on cost and risk, and recommend one
+   with the reason. Mark it as a proposal; the person who picks up the ticket
+   decides. If nothing fits, say so in one line. Skip this step for a pure
+   report where the user only wants the problem logged.
+5. **Ask what is still unclear.** One topic at a time. Offer choices when the
    answers are predictable. If the user says "decide for me", pick one and
    give the reason in one sentence.
-5. **Show the draft.** Include: project, issue type, parent epic, summary,
-   full description, priority, labels, links to related items, and a
+6. **Show the draft.** Include: project, issue type, parent epic, summary,
+   full description (with the proposed solution from step 4), priority, labels, links to related items, and a
    suggested assignee with a one-line reason (see "Assignee" below). For big
    work, show the epic plus every child ticket.
    Before showing the draft, check the project's required fields for that
    issue type (`getJiraIssueTypeMetaWithFields`) and fill them, so creation
    does not fail halfway. Then run the "Before you create" checklist in
    `ticket-template.md`.
-6. **Create it only after a yes.** Then add the links, and give the user a
+7. **Create it only after a yes.** Then add the links, and give the user a
    clickable link for every ticket touched.
-7. **Narrate delivery later** with one-sentence comments (`comments.md`).
+8. **Narrate delivery later** with one-sentence comments (`comments.md`).
 
-For a new ticket, never skip step 2 or step 5. A vague ticket gets bounced
+For a new ticket, never skip step 2 or step 6. A vague ticket gets bounced
 back; a concrete one saves the next person hours.
 
 ## Big work: one epic, small tickets
@@ -226,10 +239,13 @@ fails with an error."
 2. Related search: no duplicate; one Confluence page on form rules.
 3. Code check: the phone field has no format check; the server rejects
    anything that is not digits.
-4. No open questions.
-5. Draft: summary "Signup form accepts phone numbers the server rejects";
+4. Solution idea: the email field on the same form already uses a format
+   check; reuse that pattern with a digits rule. Second option: strip
+   letters on save (cheaper, but hides the mistake). Recommend the first.
+5. No open questions.
+6. Draft: summary "Signup form accepts phone numbers the server rejects";
    business part says the user fills the whole form and sees an error only after
-   saving; tech part quotes both files and lines and suggests the same check
-   on the form. Priority Medium. Suggested assignee: the person who last
+   saving; tech part quotes both files and lines and proposes the reused
+   check, with the other option noted. Priority Medium. Suggested assignee: the person who last
    worked on the form, with the reason. Link to the Confluence page.
-6. User says yes. Ticket created under the epic, page linked, link shared.
+7. User says yes. Ticket created under the epic, page linked, link shared.
