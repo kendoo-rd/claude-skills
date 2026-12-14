@@ -193,6 +193,14 @@ after the user agrees.
 - **Comments are posted as the signed-in user.** Write in first person ("I
   checked"), never about that user in the third person.
 - **Real @-mentions, never typed names** (`comments.md`).
+- **Tech docs go where the project keeps them.** Longer technical write-ups
+  (design notes, how a part works, runbooks, setup steps) do not belong in
+  the ticket or its comments. Follow the project's own practice first: its
+  CLAUDE.md, README, settings or the place earlier docs live. If there is
+  none, the default is a Confluence page in the related space (from
+  `confluence_spaces` in the settings, or the space the related pages are
+  in). Show the page draft and its location, create it only after a yes,
+  then link it from the ticket.
 
 Rules for code work, used only when the ticket leads to a code change:
 
